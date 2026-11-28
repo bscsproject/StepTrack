@@ -72,43 +72,43 @@ class AuthController extends GetxController {
 
   Widget _buildStep1MotionSensor() {
     return MotionSensorOnboardingScreen(
-      onContinue: () => Get.off(() => _buildStep2SetupMetrics()),
+      onContinue: () => Get.offAll(() => _buildStep2SetupMetrics()),
     );
   }
 
   Widget _buildStep2SetupMetrics() {
     return SetupOnboardingScreen(
-      onContinue: () => Get.off(() => _buildStep3MainGoal()),
+      onContinue: () => Get.offAll(() => _buildStep3MainGoal()),
     );
   }
 
   Widget _buildStep3MainGoal() {
     return GoalOnboardingScreen(
-      onContinue: () => Get.off(() => _buildStep4DailyCircle()),
+      onContinue: () => Get.offAll(() => _buildStep4DailyCircle()),
     );
   }
 
   Widget _buildStep4DailyCircle() {
     return DailyCircleOnboardingScreen(
-      onGetStarted: () => Get.off(() => _buildStep5GoalReminder()),
+      onGetStarted: () => Get.offAll(() => _buildStep5GoalReminder()),
     );
   }
 
   Widget _buildStep5GoalReminder() {
     return GoalReminderOnboardingScreen(
-      onContinue: () => Get.off(() => _buildStep6BatteryOptimisation()),
+      onContinue: () => Get.offAll(() => _buildStep6BatteryOptimisation()),
     );
   }
 
   Widget _buildStep6BatteryOptimisation() {
     return BatteryOptimisationOnboardingScreen(
-      onContinue: () => Get.off(() => _buildStep7EnableAutostart()),
+      onContinue: () => Get.offAll(() => _buildStep7EnableAutostart()),
     );
   }
 
   Widget _buildStep7EnableAutostart() {
     return EnableAutostartOnboardingScreen(
-      onContinue: () => Get.off(() => _buildStep8AllSetUp()),
+      onContinue: () => Get.offAll(() => _buildStep8AllSetUp()),
     );
   }
 
