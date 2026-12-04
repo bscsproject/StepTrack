@@ -514,9 +514,9 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: _accentColors.map((c) {
-                    final sel = c.value == tempColor;
+                    final sel = c.toARGB32() == tempColor;
                     return GestureDetector(
-                      onTap: () => setModalState(() => tempColor = c.value),
+                      onTap: () => setModalState(() => tempColor = c.toARGB32()),
                       child: Container(
                         width: 34,
                         height: 34,
@@ -1164,7 +1164,7 @@ class _SwitchSettingTile extends StatelessWidget {
               Switch(
                 value: value,
                 onChanged: onChanged,
-                activeColor: Colors.white,
+                activeThumbColor: Colors.white,
                 activeTrackColor: const Color(0xFF4FD0F8),
                 inactiveThumbColor: const Color(0xFF9AA5B1),
                 inactiveTrackColor: const Color(0xFF2B323D),
@@ -1435,7 +1435,7 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
               children: [
                 SwitchListTile(
                   value: publicVal,
-                  activeColor: const Color(0xFF4FD0F8),
+                  activeThumbColor: const Color(0xFF4FD0F8),
                   title: const Text(
                     'Public & Discoverable',
                     style: TextStyle(color: Colors.white, fontSize: 14),
@@ -1444,7 +1444,7 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
                 ),
                 SwitchListTile(
                   value: recurringVal,
-                  activeColor: const Color(0xFF4FD0F8),
+                  activeThumbColor: const Color(0xFF4FD0F8),
                   title: const Text(
                     'Recurring Challenge',
                     style: TextStyle(color: Colors.white, fontSize: 14),
@@ -1453,7 +1453,7 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
                 ),
                 SwitchListTile(
                   value: teamVal,
-                  activeColor: const Color(0xFF4FD0F8),
+                  activeThumbColor: const Color(0xFF4FD0F8),
                   title: const Text(
                     'Team Mode',
                     style: TextStyle(color: Colors.white, fontSize: 14),

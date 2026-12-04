@@ -172,7 +172,7 @@ class _GoalOnboardingScreenState extends State<GoalOnboardingScreen> {
                 child: ListView.separated(
                   physics: const BouncingScrollPhysics(),
                   itemCount: _goals.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
                   itemBuilder: (context, index) {
                     final option = _goals[index];
                     final bool isSelected = option.title == _selectedGoal;

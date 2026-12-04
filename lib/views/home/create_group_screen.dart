@@ -143,7 +143,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
         id: 'grp_${now.millisecondsSinceEpoch}',
         name: cleanName,
         emoji: _emojiController.text.trim(),
-        avatarColorValue: chosenColor.value,
+        avatarColorValue: chosenColor.toARGB32(),
         isPublic: _isPublic,
         createdAt: now.toIso8601String(),
       );
@@ -425,7 +425,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                     Switch(
                       value: _isPublic,
                       onChanged: (val) => setState(() => _isPublic = val),
-                      activeColor: Colors.white,
+                      activeThumbColor: Colors.white,
                       activeTrackColor: const Color(0xFF00B0FF),
                       inactiveThumbColor: const Color(0xFF9AA5B1),
                       inactiveTrackColor: const Color(0xFF2B323D),

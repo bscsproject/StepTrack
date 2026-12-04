@@ -896,33 +896,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
-  Widget _buildUnavailableTab(String title) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.hourglass_empty_rounded,
-              color: Color(0xFF4FD0F8),
-              size: 36,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              '$title is not configured yet.',
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Color(0xFFB7C2CE),
-                fontSize: 15,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildDashboardBody() {
     final String dateLabel = _displayDate(_selectedDate);
     final String goalSubtitle = _activeGoal > 0

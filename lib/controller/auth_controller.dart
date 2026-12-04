@@ -264,7 +264,8 @@ class AuthController extends GetxController {
         await _firestore.collection('users').doc(uid).set({
           'name': cleanName,
           'description': profileDescription.value,
-          'avatarColorValue': avatarColors[selectedColorIndex.value].value,
+          'avatarColorValue':
+              avatarColors[selectedColorIndex.value].toARGB32(),
         }, SetOptions(merge: true));
       } finally {
         isLoading.value = false;

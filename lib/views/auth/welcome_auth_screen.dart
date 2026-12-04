@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -316,7 +315,7 @@ class _LogoPulsePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final glowPaint = Paint()
-      ..color = const Color(0xFF00D2FF).withOpacity(0.45)
+      ..color = const Color(0xFF00D2FF).withValues(alpha: 0.45)
       ..strokeWidth = 7.0
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
@@ -372,7 +371,7 @@ class _CommunityAvatar extends StatelessWidget {
         border: Border.all(color: ringColor, width: 3),
         boxShadow: [
           BoxShadow(
-            color: ringColor.withOpacity(0.45),
+            color: ringColor.withValues(alpha: 0.45),
             blurRadius: 12,
             spreadRadius: 1,
           ),
@@ -388,7 +387,7 @@ class _WorldMapAndTrailsPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final dotPaint = Paint()
-      ..color = Colors.white.withOpacity(0.18)
+      ..color = Colors.white.withValues(alpha: 0.18)
       ..style = PaintingStyle.fill;
 
     // World map continent grid approximation
@@ -440,7 +439,10 @@ class _WorldMapAndTrailsPainter extends CustomPainter {
       Canvas canvas, Size size, Color color, Path path) {
     final glow = Paint()
       ..shader = LinearGradient(
-        colors: [color.withOpacity(0.0), color.withOpacity(0.55)],
+        colors: [
+          color.withValues(alpha: 0.0),
+          color.withValues(alpha: 0.55),
+        ],
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
       ..strokeWidth = 12
       ..style = PaintingStyle.stroke
@@ -449,7 +451,7 @@ class _WorldMapAndTrailsPainter extends CustomPainter {
 
     final stroke = Paint()
       ..shader = LinearGradient(
-        colors: [color.withOpacity(0.05), color],
+        colors: [color.withValues(alpha: 0.05), color],
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
       ..strokeWidth = 6.5
       ..style = PaintingStyle.stroke

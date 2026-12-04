@@ -106,7 +106,7 @@ class WelcomeUserScreen extends StatelessWidget {
                     Obx(
                       () => Switch(
                         value: authController.subscribeNewsletter.value,
-                        activeColor: const Color(0xFF050505),
+                        activeThumbColor: const Color(0xFF050505),
                         activeTrackColor: const Color(0xFF00C2FF),
                         onChanged: (val) =>
                             authController.subscribeNewsletter.value = val,

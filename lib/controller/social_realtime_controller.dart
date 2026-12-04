@@ -53,13 +53,13 @@ class SocialRealtimeController extends GetxController {
   }
 
   int get totalUnreadCount =>
-      threads.fold<int>(0, (sum, t) => sum + t.unreadCount);
+      threads.fold<int>(0, (total, t) => total + t.unreadCount);
 
   int get joinedChallengesCount =>
       challenges.where((c) => c.joined).length;
 
   int get totalChallengeSteps =>
-      challenges.fold<int>(0, (sum, c) => sum + c.currentSteps);
+      challenges.fold<int>(0, (total, c) => total + c.currentSteps);
 
   @override
   void onInit() {
@@ -379,7 +379,7 @@ class SocialRealtimeController extends GetxController {
         'Real-Time Data Ready',
         'Sample Chat & Discover documents synced to Firestore.',
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.teal.withOpacity(0.15),
+        backgroundColor: Colors.teal.withValues(alpha: 0.15),
       );
     } finally {
       isSeeding.value = false;

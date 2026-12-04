@@ -382,7 +382,7 @@ class _DailyCircleOnboardingScreenState
                 child: ListView.separated(
                   physics: const BouncingScrollPhysics(),
                   itemCount: _friends.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
                   itemBuilder: (context, index) {
                     final friend = _friends[index];
                     final bool isInvited = _invitedIds.contains(friend.id);
