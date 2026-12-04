@@ -49,45 +49,6 @@ class FullSettingsScreen extends StatelessWidget {
           physics: const BouncingScrollPhysics(),
           padding: const EdgeInsets.only(bottom: 36),
           children: [
-            Container(
-              margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: pal.tileBg,
-                borderRadius: BorderRadius.circular(22),
-              ),
-              child: Column(
-                children: [
-                  Text(
-                    p.isProActive ? 'STEPTRACK PRO ACTIVE' : 'STEPTRACK PRO',
-                    style: TextStyle(
-                      color: pal.accent,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.0,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 46,
-                    child: ElevatedButton(
-                      onPressed: () => Get.toNamed(AppRoutes.proUpgrade),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: pal.accent,
-                        foregroundColor: pal.onAccent,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(24),
-                        ),
-                      ),
-                      child: const Text(
-                        'Try Free Now',
-                        style: TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
             _SectionTitle('Account', pal: pal),
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),

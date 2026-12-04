@@ -15,7 +15,6 @@ import 'package:step_track/views/onboardindscreens/goal_onboarding_remainder.dar
 import 'package:step_track/views/onboardindscreens/goal_onboarding_screen.dart';
 import 'package:step_track/views/onboardindscreens/motion_sensor.dart';
 import 'package:step_track/views/onboardindscreens/setup_onboarding_screen.dart';
-import 'package:step_track/views/settings/pro_upgrade_screen.dart';
 
 class AuthController extends GetxController {
   final AuthService _authService = AuthService();
@@ -132,11 +131,7 @@ class AuthController extends GetxController {
     } finally {
       isLoading.value = false;
     }
-    Get.offAll(
-      () => ProUpgradeScreen(
-        onClose: () => Get.offAllNamed('/home'),
-      ),
-    );
+    Get.offAllNamed('/home');
   }
 
   // =========================================================================

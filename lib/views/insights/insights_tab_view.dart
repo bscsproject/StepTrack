@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_track/controller/step_track_hub_controller.dart';
-import 'package:step_track/routes/app_routes.dart';
 import 'package:step_track/themes/step_track_theme.dart';
 import 'package:step_track/widgets/hub_navigation_widgets.dart';
 
@@ -106,11 +105,11 @@ class _InsightsTabViewState extends State<InsightsTabView> {
               ),
               const SizedBox(height: 18),
               if (!isAwards) ...[
-                _buildMyDayCard(ctrl, pal, p.isProActive, usualVal, diffText),
+                _buildMyDayCard(ctrl, pal, usualVal, diffText),
                 const SizedBox(height: 16),
-                _buildStreaksCard(ctrl, pal, p.isProActive),
+                _buildStreaksCard(ctrl, pal),
                 const SizedBox(height: 16),
-                _buildTrendsCard(ctrl, pal, p.isProActive),
+                _buildTrendsCard(ctrl, pal),
                 const SizedBox(height: 16),
                 _buildTotalsCard(ctrl, pal),
               ] else ...[
@@ -126,7 +125,6 @@ class _InsightsTabViewState extends State<InsightsTabView> {
   Widget _buildMyDayCard(
     StepTrackHubController ctrl,
     StepTrackPalette pal,
-    bool isPro,
     int usualVal,
     String diffText,
   ) {
@@ -159,27 +157,13 @@ class _InsightsTabViewState extends State<InsightsTabView> {
                   fontWeight: FontWeight.w600,
                 ),
                 items: _dayMetrics.map((m) {
-                  final requiresPro = m != 'Steps';
                   return DropdownMenuItem(
                     value: m,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(m),
-                        if (requiresPro && !isPro) ...[
-                          const SizedBox(width: 6),
-                          _ProBadge(pal: pal),
-                        ],
-                      ],
-                    ),
+                    child: Text(m),
                   );
                 }).toList(),
                 onChanged: (v) {
                   if (v == null) return;
-                  if (v != 'Steps' && !isPro) {
-                    Get.toNamed(AppRoutes.proUpgrade);
-                    return;
-                  }
                   ctrl.selectedMetric.value = v;
                 },
               ),
@@ -273,7 +257,6 @@ class _InsightsTabViewState extends State<InsightsTabView> {
   Widget _buildStreaksCard(
     StepTrackHubController ctrl,
     StepTrackPalette pal,
-    bool isPro,
   ) {
     return _CardContainer(
       pal: pal,
@@ -343,13 +326,7 @@ class _InsightsTabViewState extends State<InsightsTabView> {
             width: double.infinity,
             height: 46,
             child: ElevatedButton(
-              onPressed: () {
-                if (!isPro) {
-                  Get.toNamed(AppRoutes.proUpgrade);
-                } else {
-                  ctrl.enableGoalHistory();
-                }
-              },
+              onPressed: ctrl.enableGoalHistory,
               style: ElevatedButton.styleFrom(
                 backgroundColor: pal.buttonSecondaryBg,
                 foregroundColor: pal.textPrimary,
@@ -373,7 +350,6 @@ class _InsightsTabViewState extends State<InsightsTabView> {
   Widget _buildTrendsCard(
     StepTrackHubController ctrl,
     StepTrackPalette pal,
-    bool isPro,
   ) {
     final period = _trendPeriods[_trendIndex];
     final previousLabel = period == 'Month'
@@ -503,36 +479,6 @@ class _InsightsTabViewState extends State<InsightsTabView> {
               ),
             ],
           ),
-          if (!isPro) ...[
-            const SizedBox(height: 14),
-            InkWell(
-              onTap: () => Get.toNamed(AppRoutes.proUpgrade),
-              borderRadius: BorderRadius.circular(14),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                decoration: BoxDecoration(
-                  color: pal.elevatedBg,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Row(
-                  children: [
-                    _ProBadge(pal: pal),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        'Unlock detailed $period comparison charts',
-                        style: TextStyle(
-                          color: pal.textSecondary,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ),
-                    Icon(Icons.chevron_right, color: pal.textMuted, size: 18),
-                  ],
-                ),
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -792,30 +738,6 @@ class _AwardSection extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ProBadge extends StatelessWidget {
-  final StepTrackPalette pal;
-  const _ProBadge({required this.pal});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: pal.accent,
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Text(
-        'PRO',
-        style: TextStyle(
-          color: pal.onAccent,
-          fontSize: 10,
-          fontWeight: FontWeight.w800,
-        ),
       ),
     );
   }

@@ -10,7 +10,6 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:step_track/controller/auth_controller.dart';
 import 'package:step_track/services/auth_service.dart';
 import 'package:step_track/views/chat/chats_home_screen.dart';
 import 'package:step_track/views/discover/discover_screen.dart';
@@ -21,6 +20,7 @@ import 'package:step_track/views/home/track_calories_screen.dart';
 import 'package:step_track/views/home/weight_loss_plan_screen.dart';
 import 'package:step_track/views/home/weight_screen.dart';
 import 'package:step_track/views/insights/insights_tab_view.dart';
+import 'package:step_track/widgets/hub_navigation_widgets.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -916,31 +916,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              GestureDetector(
-                onTap: () {
-                  final ctrl = Get.isRegistered<AuthController>()
-                      ? Get.find<AuthController>()
-                      : Get.put(AuthController());
-                  ctrl.skipToOnboarding();
-                },
-                child: Container(
-                  width: 34,
-                  height: 34,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: _avatarColor,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
-                    _userInitial,
-                    style: const TextStyle(
-                      color: Color(0xFF101317),
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
+              const HubAvatarDropdownButton(),
               Container(
                 padding: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
@@ -2062,6 +2038,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           backgroundColor: const Color(0xFF1E2733),
                           foregroundColor: Colors.white,
                           elevation: 0,
+                          minimumSize: const Size(0, 36),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 18,
                             vertical: 8,

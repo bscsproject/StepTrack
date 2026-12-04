@@ -32,7 +32,6 @@ import 'package:step_track/views/settings/full_settings_screen.dart';
 import 'package:step_track/views/settings/google_fit_sync_screen.dart';
 import 'package:step_track/views/settings/notifications_settings_screen.dart';
 import 'package:step_track/views/settings/privacy_settings_screen.dart';
-import 'package:step_track/views/settings/pro_upgrade_screen.dart';
 import 'package:step_track/views/settings/setup_step_counter_flow.dart';
 import 'package:step_track/views/splash_screen.dart';
 
@@ -239,10 +238,6 @@ class StepTrackApp extends StatelessWidget {
         GetPage(
           name: AppRoutes.privacySettings,
           page: () => const PrivacySettingsScreen(),
-        ),
-        GetPage(
-          name: AppRoutes.proUpgrade,
-          page: () => const ProUpgradeScreen(),
         ),
       ],
     );
